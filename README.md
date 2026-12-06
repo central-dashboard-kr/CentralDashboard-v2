@@ -5,9 +5,9 @@
 
 ## 설치
 
-**최신 버전: 2.1.4** — [CentralDashboard_v2_Setup.exe 받기](https://github.com/central-dashboard-kr/CentralDashboard-v2/raw/main/download/CentralDashboard_v2_Setup.exe) (2,964,992바이트)
+**최신 버전: 2.1.5** — [CentralDashboard_v2_Setup.exe 받기](https://github.com/central-dashboard-kr/CentralDashboard-v2/raw/main/download/CentralDashboard_v2_Setup.exe) (2,969,600바이트)
 
-- SHA-256: `32c54a35640087e8488f2e2926c2158f7fc4cb43e48210b132f3ad2d451a29f6`
+- SHA-256: `268b7d2d158b4e22c8b5d4e05e7a4db5e2f0386d50b950cd3fd2b1991a20cbca`
 - 받은 파일을 실행하고 "바꿀까요?"가 나오면 [예]를 누르세요. 켜져 있던 예전 프로그램은 저절로 닫히고 새 버전으로 바뀝니다.
 - 2.0.3 이상은 켤 때 자동으로 업데이트되므로 이 파일을 다시 받을 필요가 없습니다. 2.0.1·2.0.2만 한 번 직접 설치하면 됩니다.
 - 이 파일은 아직 코드 서명이 없어서, 처음 받을 때 브라우저나 Windows가 "자주 받는 파일이 아님" 경고를 띄울 수 있습니다. 받은 곳이 이 저장소인지, 지문이 위 값과 같은지 확인한 뒤 실행하세요.
