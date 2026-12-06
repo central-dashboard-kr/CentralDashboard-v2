@@ -18,3 +18,7 @@
 - 받은 파일의 지문(SHA-256)이 대시보드 설정 화면과 이 안내에 적힌 값과 같은지 확인하세요.
 - Windows가 경고하면 보낸 곳이 이 저장소인지 확인한 뒤 실행하세요. Windows 보호 기능은 끄지 마세요.
 - PC 프로그램의 자동 업데이트는 대시보드 서버가 알려 주는 지문과 맞는 파일만 설치합니다.
+
+## 다른 프로그램 안내
+
+- [Central Scan Compare](docs/scan-compare/README.md) — 구강스캔 정확도 · 기공물 적합도 비교 · [개인정보처리방침](docs/scan-compare/privacy.md)
