@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Dashboard PC 프로그램 설치</title>
+<style>
+  :root{--bg:#f4f5fb;--card:#fff;--line:#e4e6f0;--text:#333c5a;--head:#1d2440;--mute:#7a8099;--pri:#7a5cfa;--pri-700:#5b3fe0;--pri-50:#f2eeff;--bad:#e5484d;--warn-bg:#fff4e5;--warn:#a15c00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 28px 24px;box-shadow:0 10px 30px -18px rgba(26,33,64,.25)}
+  h1{margin:0 0 6px;font-size:24px;color:var(--head)}
+  .sub{color:var(--mute);margin:0 0 20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--head);border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+  .btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+  .btn.pri:hover{background:var(--pri-700)}
+  .meta{margin-top:16px;font-size:13px;color:var(--mute);word-break:break-all}
+  .note{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--pri-50);font-size:14px}
+  dialog{border:none;border-radius:18px;padding:0;max-width:720px;width:calc(100% - 24px);box-shadow:0 30px 60px -20px rgba(20,26,54,.5)}
+  dialog::backdrop{background:rgba(20,26,54,.5)}
+  .dh{display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid var(--line)}
+  .dh b{flex:1;font-size:18px;color:var(--head)}
+  .x{border:none;background:none;font-size:22px;cursor:pointer;color:var(--mute)}
+  .db{padding:18px 22px;max-height:70vh;overflow:auto}
+  .warn{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+  ol{padding-left:22px;margin:0}
+  li{margin:0 0 14px}
+  li img{display:block;max-width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px}
+  .small{font-size:13px;color:var(--mute);background:#f7f8fc;border-radius:10px;padding:10px 14px}
+  .df{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line)}
+  .win10{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Central Dashboard PC 프로그램 설치</h1>
+    <p class="sub">치과 PC에 대시보드 프로그램을 설치합니다. 설치하면 보고서·인앱을 한 화면에서 쓰고, 새 버전은 저절로 업데이트됩니다.</p>
+    <button class="btn pri" id="get">⬇ 설치 파일 받기</button>
+    <div class="meta">파일: CentralDashboard_v2_Setup.exe · 처음 켜면 최신 버전으로 저절로 바뀝니다.<br>SHA-256: <code>743baa6fdf8d292f5d1e916f9a659f8ab9bd51649f22eafcfad87328da17f790</code></div>
+    <div class="note">Windows 11은 받기 전에 <b>스마트 앱 컨트롤</b>을 꺼야 설치돼요. [설치 파일 받기]를 누르면 끄는 방법이 먼저 나와요.</div>
+  </div>
+</div>
+
+<dialog id="sac" aria-labelledby="sacTitle">
+  <div class="dh"><b id="sacTitle">받기 전에 — 스마트 앱 컨트롤 끄기</b><button class="x" data-close aria-label="닫기">×</button></div>
+  <div class="db">
+    <div class="warn win10" id="win10">이 PC는 Windows 10이라 스마트 앱 컨트롤이 없어요. 아래 [바로 받기]를 누르세요.</div>
+    <div class="warn">이 설치 파일은 아직 코드 서명이 없어서 Windows 11의 <b>스마트 앱 컨트롤</b>이 켜져 있으면 설치가 막혀요. 프로그램 하나만 허용할 수가 없어서, 끄고 나서 설치해야 해요.</div>
+    <ol>
+      <li>키보드의 <b>Windows 키</b>를 누르고 <b>스마트 앱 컨트롤</b>을 입력해요. (①)</li>
+      <li>결과의 <b>스마트 앱 컨트롤 (시스템 설정)</b>을 눌러요. (②)
+        <img src="sac-step1.png" style="max-width:440px" alt="Windows 키 → 스마트 앱 컨트롤 입력 → 결과 누르기"></li>
+      <li><b>끄기</b>를 고르고, 확인 창이 뜨면 <b>[예]</b>를 눌러요. (③)
+        <img src="sac-step2.png" alt="스마트 앱 컨트롤 설정에서 끄기 고르기"></li>
+      <li>아래 <b>[껐어요 — 설치 파일 받기]</b>를 눌러 받은 파일을 실행해요.</li>
+    </ol>
+    <p class="small">끄면 스마트 앱 컨트롤만 꺼지고, 바이러스 검사(Microsoft Defender)와 SmartScreen 경고는 그대로 켜져 있어요. Windows 버전에 따라 다시 켜려면 Windows를 다시 설치해야 할 수 있어요(최근 업데이트한 Windows는 다시 켤 수 있음). ‘평가’ 상태로는 돌아가지 않아요.</p>
+  </div>
+  <div class="df">
+    <a class="btn" id="direct" href="https://github.com/central-dashboard-kr/CentralDashboard-v2/raw/main/download/CentralDashboard_v2_Setup.exe">이미 꺼져 있어요 · 바로 받기</a>
+    <a class="btn pri" id="dl" href="https://github.com/central-dashboard-kr/CentralDashboard-v2/raw/main/download/CentralDashboard_v2_Setup.exe">껐어요 — 설치 파일 받기</a>
+  </div>
+</dialog>
+
+<script>
+  const d = document.getElementById('sac');
+  document.getElementById('get').addEventListener('click', () => { try { d.showModal(); } catch (e) { location.href = document.getElementById('dl').href; } });
+  d.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === d) d.close(); });
+  ['dl', 'direct'].forEach(id => document.getElementById(id).addEventListener('click', () => setTimeout(() => d.close(), 300)));
+  // Windows 10이면 안내를 바꿈 (Chrome·Edge의 platformVersion: 13 이상 = Windows 11)
+  try {
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) navigator.userAgentData.getHighEntropyValues(['platformVersion']).then(v => {
+      if (navigator.userAgentData.platform === 'Windows' && parseInt(String(v.platformVersion).split('.')[0], 10) < 13) document.getElementById('win10').style.display = 'block';
+    }).catch(() => {});
+  } catch (e) {}
+</script>
+</body>
+</html>
