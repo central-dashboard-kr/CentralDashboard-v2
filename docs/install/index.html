@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Central Dashboard PC 프로그램 설치</title>
+<title>Central Dashboard 설치 · 접속</title>
 <style>
   :root{--bg:#f4f5fb;--card:#fff;--line:#e4e6f0;--text:#333c5a;--head:#1d2440;--mute:#7a8099;--pri:#7a5cfa;--pri-700:#5b3fe0;--pri-50:#f2eeff;--bad:#e5484d;--warn-bg:#fff4e5;--warn:#a15c00}
   *{box-sizing:border-box}
@@ -34,7 +34,24 @@
   .mtop{display:none;margin:0 0 14px;align-items:center;gap:8px;padding:11px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--pri-700);font-weight:700;text-decoration:none;box-shadow:0 6px 18px -14px rgba(26,33,64,.4)}
   .mtop span{margin-left:auto;font-size:13px;color:var(--mute);font-weight:600}
   .is-mobile .mtop{display:flex}
-  .card.phone{margin-top:18px;padding:0;overflow:hidden}
+  .hero{display:flex;align-items:center;gap:14px;margin:0 4px 18px}
+  .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#8d74fb,#5b3fe0);box-shadow:0 10px 20px -12px rgba(91,63,224,.8)}
+  .logo svg{width:24px;height:24px}
+  .hero h1{margin:0;font-size:22px}
+  .hero .sub{margin:0;font-size:14px}
+  .card.split{padding:0;overflow:hidden}
+  .card.split+.card.split{margin-top:18px}
+  .card.pc .ph-top{background:linear-gradient(135deg,#6f8bff 0%,#4d63e6 55%,#3a46c2 100%)}
+  .card.pc .go{background:#4d63e6;box-shadow:0 12px 24px -12px rgba(77,99,230,.85)}
+  .card.pc .go:hover{background:#3a46c2}
+  button.go{border:none;cursor:pointer;font-family:inherit}
+  .card.pc .meta{margin-top:12px}
+  .card.pc .note{margin-top:14px}
+  .card.pc .ph-body{grid-template-columns:1fr 196px}
+  .feat{white-space:nowrap;list-style:none;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fbfbfe}
+  .feat li{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px;font-size:13.5px;color:var(--head);line-height:1.45}
+  .feat li:last-child{margin:0}
+  .feat i{flex:none;width:20px;height:20px;border-radius:50%;background:#e8ecff;color:#4d63e6;font-style:normal;font-weight:800;font-size:12px;display:grid;place-items:center;margin-top:1px}
   .ph-top{display:flex;align-items:center;gap:14px;padding:22px 26px;background:linear-gradient(135deg,#8d74fb 0%,#6b51dc 55%,#4f3bc4 100%);color:#fff;position:relative;overflow:hidden}
   .ph-top::after{content:"";position:absolute;right:-50px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);pointer-events:none}
   .ph-top::before{content:"";position:absolute;left:38%;bottom:-90px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(255,255,255,0) 70%);pointer-events:none}
@@ -63,22 +80,34 @@
   .qr .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 10px 24px -16px rgba(26,33,64,.35)}
   .qr svg{display:block;width:100%;height:auto}
   .qr p{margin:8px 0 0;font-size:12.5px;color:var(--mute);line-height:1.45}
-  .is-mobile .qr{display:none}.is-mobile .ph-body{grid-template-columns:1fr}
-  @media (max-width:640px){.wrap{padding:20px 14px 40px}.card{padding:22px 18px 20px}.ph-top{padding:20px 18px}.ph-body{grid-template-columns:1fr;padding:18px}.steps{grid-template-columns:1fr}.qr{display:none}}
+  .is-mobile .qr{display:none}.is-mobile .ph-body,.is-mobile .card.pc .ph-body{grid-template-columns:1fr}
+  @media (max-width:640px){.wrap{padding:20px 14px 40px}.card{padding:22px 18px 20px}.ph-top{padding:20px 18px}.ph-body,.card.pc .ph-body{grid-template-columns:1fr;padding:18px}.steps{grid-template-columns:1fr}.qr{display:none}.hero h1{font-size:20px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="mtop" href="#phone">📱 스마트폰이신가요? <span>바로 접속 ↓</span></a>
-  <div class="card">
-    <h1>Central Dashboard PC 프로그램 설치</h1>
-    <p class="sub">치과 PC에 대시보드 프로그램을 설치합니다. 설치하면 보고서·인앱을 한 화면에서 쓰고, 새 버전은 저절로 업데이트됩니다.</p>
-    <button class="btn pri" id="get">⬇ 설치 파일 받기</button>
-    <div class="meta">파일: CentralDashboard_v2_Setup.exe · 처음 켜면 최신 버전으로 저절로 바뀝니다.<br>SHA-256: <code>743baa6fdf8d292f5d1e916f9a659f8ab9bd51649f22eafcfad87328da17f790</code></div>
-    <div class="note">Windows 11은 받기 전에 <b>스마트 앱 컨트롤</b>을 꺼야 설치돼요. [설치 파일 받기]를 누르면 끄는 방법이 먼저 나와요.</div>
-  </div>
+  <header class="hero">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".75"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".75"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".5"/></svg></div>
+    <div><h1>Central Dashboard</h1><p class="sub">PC는 프로그램을 설치하고, 스마트폰은 바로 접속해 주세요.</p></div>
+  </header>
 
-  <section class="card phone" id="phone">
+  <section class="card split pc" id="pc">
+    <div class="ph-top">
+      <div class="ph-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="2.5" stroke="#fff" stroke-width="2"/><rect x="8" y="13" width="3" height="5" rx="1" fill="#fff"/><rect x="12.5" y="10" width="3" height="8" rx="1" fill="#fff" opacity=".85"/><rect x="17" y="14.5" width="3" height="3.5" rx="1" fill="#fff" opacity=".7"/><rect x="21.5" y="11.5" width="3" height="6.5" rx="1" fill="#fff" opacity=".85"/><path d="M16 22v5M11 27.5h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div><h2>PC이신가요?</h2><p>설치 파일을 받아 치과 PC에 설치해 주시면 됩니다.</p></div>
+    </div>
+    <div class="ph-body">
+      <div>
+        <button class="go" id="get" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 16.5h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 설치 파일 받기</button>
+        <div class="meta">파일: CentralDashboard_v2_Setup.exe · 처음 켜면 최신 버전으로 저절로 바뀝니다.<br>SHA-256: <code>743baa6fdf8d292f5d1e916f9a659f8ab9bd51649f22eafcfad87328da17f790</code></div>
+        <div class="note">Windows 11은 받기 전에 <b>스마트 앱 컨트롤</b>을 꺼야 설치돼요. [설치 파일 받기]를 누르면 끄는 방법이 먼저 나와요.</div>
+      </div>
+      <ul class="feat"><li><i>✓</i>보고서·인앱 한 화면</li><li><i>✓</i>새 버전 자동 업데이트</li><li><i>✓</i>바탕화면 바로가기</li><li><i>✓</i>Windows 10 · 11</li></ul>
+    </div>
+  </section>
+
+  <section class="card split phone" id="phone">
     <div class="ph-top">
       <div class="ph-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="8" y="2.5" width="16" height="27" rx="3.5" stroke="#fff" stroke-width="2"/><rect x="11.4" y="12" width="2.6" height="8" rx="1" fill="#fff"/><rect x="14.7" y="8.5" width="2.6" height="11.5" rx="1" fill="#fff" opacity=".85"/><rect x="18" y="14.5" width="2.6" height="5.5" rx="1" fill="#fff" opacity=".7"/><rect x="13.5" y="24.6" width="5" height="1.8" rx=".9" fill="#fff"/></svg></div>
       <div><h2>스마트폰이신가요?</h2><p>여기를 눌러서 접속, 즐겨찾기 해주시면 됩니다.</p></div>
