@@ -31,9 +31,6 @@
   .df{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line)}
   .win10{display:none}
   /* 스마트폰 접속 (2026-12-14) */
-  .mtop{display:none;margin:0 0 14px;align-items:center;gap:8px;padding:11px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--pri-700);font-weight:700;text-decoration:none;box-shadow:0 6px 18px -14px rgba(26,33,64,.4)}
-  .mtop span{margin-left:auto;font-size:13px;color:var(--mute);font-weight:600}
-  .is-mobile .mtop{display:flex}
   .hero{display:flex;align-items:center;gap:14px;margin:0 4px 18px}
   .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#8d74fb,#5b3fe0);box-shadow:0 10px 20px -12px rgba(91,63,224,.8)}
   .logo svg{width:24px;height:24px}
@@ -45,8 +42,7 @@
   .card.pc .go{background:#4d63e6;box-shadow:0 12px 24px -12px rgba(77,99,230,.85)}
   .card.pc .go:hover{background:#3a46c2}
   button.go{border:none;cursor:pointer;font-family:inherit}
-  .card.pc .meta{margin-top:12px}
-  .card.pc .note{margin-top:14px}
+  .card.pc .note{margin-top:16px}
   .card.pc .ph-body{grid-template-columns:1fr 196px}
   .feat{white-space:nowrap;list-style:none;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fbfbfe}
   .feat li{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px;font-size:13.5px;color:var(--head);line-height:1.45}
@@ -64,8 +60,26 @@
   .go:hover{background:var(--pri-700)}.go:active{transform:translateY(1px)}
   .go svg{width:20px;height:20px}
   .copy{margin-top:6px;border:none;background:none;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 2px}
-  .inapp{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-size:14px}
-  .inapp a{color:var(--warn);font-weight:700}
+  /* 카카오톡 안에서 열었을 때 (2026-12-14) */
+  .kk{display:none;margin:0 0 18px;padding:20px 18px 18px;border-radius:18px;background:#fff;border:2px solid #fee500;box-shadow:0 12px 28px -18px rgba(26,33,64,.45)}
+  .in-app .kk{display:block}
+  .kk h2{margin:0;font-size:20px;color:var(--head);line-height:1.35}
+  .kk .why{margin:4px 0 14px;font-size:15px;color:var(--text)}
+  .kk-go{display:flex;align-items:center;justify-content:center;width:100%;padding:16px;border-radius:14px;background:#fee500;color:#191600;font-weight:800;font-size:17px;text-decoration:none}
+  .kk-or{margin:18px 0 10px;font-size:14px;color:var(--mute);text-align:center}
+  .kk-s{margin:0 0 14px}
+  .kk-s:last-child{margin:0}
+  .kk-s>b{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--head);margin-bottom:8px}
+  .kk-s>b i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--head);color:#fff;font-style:normal;font-size:14px;display:grid;place-items:center}
+  .kk-s u{text-decoration:none;color:#c62828}
+  .kk-s img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+  .kk-ios,.kk-etc,.is-ios .kk-and,.not-kakao .kk-and{display:none}
+  .is-ios .kk-ios,.not-kakao .kk-etc{display:block}.not-kakao .kk-ios{display:none}
+  .mock{position:relative;height:150px;border:1px solid var(--line);border-radius:12px;background:#f3f4f8;overflow:hidden}
+  .mock .pop{position:absolute;right:10px;bottom:10px;width:200px;padding:6px 0;border-radius:10px;background:#fff;box-shadow:0 8px 22px -8px rgba(0,0,0,.35)}
+  .mock .bar{display:block;height:9px;margin:12px 16px;border-radius:5px;background:#e3e5ee}
+  .mock .bar.s{width:55%}
+  .mock .hit{display:block;margin:2px 6px;padding:7px 10px;border:3px solid #e53935;border-radius:9px;font-size:15px;font-weight:800;color:#191600;white-space:nowrap}
   .steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
   .st{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fbfbfe}
   .st.on{border-color:#cfc3fd;background:var(--pri-50);box-shadow:0 0 0 3px rgba(122,92,250,.12)}
@@ -86,11 +100,29 @@
 </head>
 <body>
 <div class="wrap">
-  <a class="mtop" href="#phone">📱 스마트폰이신가요? <span>바로 접속 ↓</span></a>
   <header class="hero">
     <div class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".75"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".75"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".5"/></svg></div>
     <div><h1>Central Dashboard</h1><p class="sub">PC는 프로그램을 설치하고, 스마트폰은 바로 접속해 주세요.</p></div>
   </header>
+
+  <section class="kk" id="kk">
+    <h2>카카오톡에서 여셨나요?</h2>
+    <p class="why">카톡 안에서는 구글 로그인이 안 돼요.<br>아래 노란 단추를 눌러 주세요.</p>
+    <a class="kk-go" id="kkGo" href="#">다른 브라우저로 열기</a>
+    <p class="kk-or">단추를 눌러도 그대로면 ↓</p>
+    <div class="kk-and">
+      <div class="kk-s"><b><i>1</i>오른쪽 아래 ⋮ 누르기</b><img src="kakao-and-1.png" width="632" height="79" alt="카카오톡 화면 맨 아래 줄 오른쪽 끝의 점 세 개(⋮) 단추"></div>
+      <div class="kk-s"><b><i>2</i><u>다른 브라우저로 열기</u> 누르기</b><div class="mock" aria-hidden="true"><div class="pop"><span class="bar"></span><span class="bar s"></span><span class="hit">다른 브라우저로 열기</span><span class="bar s"></span></div></div></div>
+    </div>
+    <div class="kk-ios">
+      <div class="kk-s"><b><i>1</i>오른쪽 아래 공유 <span class="kbd">⬆</span> 누르기</b></div>
+      <div class="kk-s"><b><i>2</i><u>Safari</u> 누르기</b></div>
+    </div>
+    <div class="kk-etc">
+      <div class="kk-s"><b><i>1</i>오른쪽 위나 아래의 메뉴 (⋮ 또는 ···) 누르기</b></div>
+      <div class="kk-s"><b><i>2</i><u>다른 브라우저로 열기</u> 누르기</b></div>
+    </div>
+  </section>
 
   <section class="card split pc" id="pc">
     <div class="ph-top">
@@ -100,7 +132,6 @@
     <div class="ph-body">
       <div>
         <button class="go" id="get" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 16.5h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 설치 파일 받기</button>
-        <div class="meta">파일: CentralDashboard_v2_Setup.exe · 처음 켜면 최신 버전으로 저절로 바뀝니다.<br>SHA-256: <code>743baa6fdf8d292f5d1e916f9a659f8ab9bd51649f22eafcfad87328da17f790</code></div>
         <div class="note">Windows 11은 받기 전에 <b>스마트 앱 컨트롤</b>을 꺼야 설치돼요. [설치 파일 받기]를 누르면 끄는 방법이 먼저 나와요.</div>
       </div>
       <ul class="feat"><li><i>✓</i>보고서·인앱 한 화면</li><li><i>✓</i>새 버전 자동 업데이트</li><li><i>✓</i>바탕화면 바로가기</li><li><i>✓</i>Windows 10 · 11</li></ul>
@@ -116,7 +147,6 @@
       <div>
         <a class="go" id="go" href="https://script.google.com/macros/s/AKfycbzlGu9vdFrXlvnyoV4gqGcLv-6o2icjEcJ_qqmFXfEtiqfLtxGdoBruN-IPfmCZW_is/exec">대시보드 바로 접속 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <button class="copy" id="copy" type="button">접속 주소 복사하기</button>
-        <div class="inapp" id="inapp">카카오톡 같은 앱 안에서는 구글 로그인이 막혀요. <a id="ext" href="https://script.google.com/macros/s/AKfycbzlGu9vdFrXlvnyoV4gqGcLv-6o2icjEcJ_qqmFXfEtiqfLtxGdoBruN-IPfmCZW_is/exec">다른 브라우저로 열기</a> — 안 되면 오른쪽 아래 <b>⋮</b> → <b>다른 브라우저로 열기</b>를 눌러 주세요.</div>
         <div class="steps">
           <div class="st" id="stIos"><b>🍎 아이폰 <span class="tag">이 휴대폰</span></b><ol><li>사파리에서 위 단추로 접속</li><li>아래쪽 공유 <span class="kbd">⬆</span> 누르기</li><li><b>홈 화면에 추가</b> 누르기</li></ol></div>
           <div class="st" id="stAnd"><b>🤖 갤럭시 · 안드로이드 <span class="tag">이 휴대폰</span></b><ol><li>크롬·삼성 인터넷에서 위 단추로 접속</li><li>메뉴 <span class="kbd">⋮</span> 또는 <span class="kbd">≡</span> 누르기</li><li><b>홈 화면에 추가</b> 또는 <b>☆ 즐겨찾기</b></li></ol></div>
@@ -160,17 +190,27 @@
       if (navigator.userAgentData.platform === 'Windows' && parseInt(String(v.platformVersion).split('.')[0], 10) < 13) document.getElementById('win10').style.display = 'block';
     }).catch(() => {});
   } catch (e) {}
-  // 스마트폰 접속: 휴대폰이면 위에 바로가기·그 휴대폰 안내 강조, PC면 새 탭, 앱 안 브라우저(카카오톡 등)면 다른 브라우저로
+  // 스마트폰 접속: 휴대폰이면 그 휴대폰 안내 강조, PC면 새 탭, 휴대폰의 앱 안 브라우저(카카오톡 등)면 맨 위에 '다른 브라우저로 열기' 그림 안내
   (function () {
     var url = document.getElementById('go').href, ua = navigator.userAgent || '';
     var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), and = /Android/i.test(ua), mob = ios || and || /Mobi/i.test(ua);
     if (mob) document.documentElement.classList.add('is-mobile'); else document.getElementById('go').target = '_blank';
     if (ios) document.getElementById('stIos').classList.add('on'); else if (and) document.getElementById('stAnd').classList.add('on');
-    if (/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua)) {
-      document.getElementById('inapp').style.display = 'block';
-      var ext = document.getElementById('ext');
-      if (/KAKAOTALK/i.test(ua)) ext.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
-      else if (and) ext.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+    var inapp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua), kakao = /KAKAOTALK/i.test(ua);
+    if (inapp && mob) {
+      var root = document.documentElement, here = location.href.split('#')[0];
+      root.classList.add('in-app');
+      if (ios) root.classList.add('is-ios');
+      if (!kakao) root.classList.add('not-kakao');
+      var ext = function (u) {
+        if (kakao) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(u);
+        if (and) return 'intent://' + u.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+        return u;
+      };
+      document.getElementById('kkGo').href = ext(here);
+      document.getElementById('go').href = ext(url);
+      // 카카오톡이면 처음 한 번은 저절로 다른 브라우저로 열어 봄 (안 되면 위 안내가 그대로 보임)
+      if (kakao) { var tried = false; try { tried = sessionStorage.getItem('cdKkTried') === '1'; sessionStorage.setItem('cdKkTried', '1'); } catch (e) {} if (!tried) setTimeout(function () { location.href = ext(here); }, 400); }
     }
     var cp = document.getElementById('copy');
     cp.addEventListener('click', function () {
