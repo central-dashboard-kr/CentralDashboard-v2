@@ -70,10 +70,12 @@
   });
   function syncTime() {
     const current = pendingTime ?? video.currentTime;
-    const t = Math.floor(current);
+    const total = Math.round(Number.isFinite(video.duration) ? video.duration : Number(seek.max));
+    const t = video.ended ? total : Math.min(Math.floor(current), total);
+    const formatTime = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
     seek.value = current;
-    seek.setAttribute('aria-valuetext', t + '초 / 25초');
-    byId('clock').textContent = '0:' + String(t).padStart(2,'0') + ' / 0:25';
+    seek.setAttribute('aria-valuetext', t + '초 / ' + total + '초');
+    byId('clock').textContent = formatTime(t) + ' / ' + formatTime(total);
   }
   function togglePlayback() {
     if (video.paused) startMovie();
@@ -81,7 +83,7 @@
   }
   for (const event of ['play','pause','ended']) video.addEventListener(event, syncButton);
   video.addEventListener('timeupdate', syncTime);
-  video.addEventListener('loadedmetadata', () => { seek.max = video.duration; });
+  video.addEventListener('loadedmetadata', () => { seek.max = video.duration; syncTime(); });
   play.addEventListener('click', togglePlayback);
   surface.addEventListener('click', togglePlayback);
   seek.addEventListener('input', () => {
@@ -105,7 +107,7 @@
     byId('screen').setAttribute('aria-labelledby', tab.id);
     byId('caption').textContent = byId('zoomTitle').textContent = name;
     if (isMovie) {
-      if (!video.hasAttribute('src')) video.src = 'multiphoto.mp4?v=147';
+      if (!video.hasAttribute('src')) video.src = 'multiphoto.mp4?v=159';
       startMovie();
       return;
     }
