@@ -2,7 +2,7 @@
 (() => {
   const byId = id => document.getElementById(id);
   // 공유 주소는 고정한다. 접속할 때 붙은 매개변수나 계정 정보는 넘기지 않는다.
-  const landing = 'https://central-dashboard-kr.github.io/CentralDashboard-v2/install/';
+  const landing = 'https://central-install.central-dashboard-kr.workers.dev/';
   const ua = navigator.userAgent || '';
   const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const android = /Android/i.test(ua);
@@ -24,7 +24,8 @@
       if (android) return 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
       return url;
     }
-    byId('kkGo').href = external(landing);
+    const entry = landing + (['#multi','#plus','#pc'].includes(location.hash) ? location.hash : '');
+    byId('kkGo').href = external(entry);
     go.href = external(go.href);
     if (kakao) {
       let tried = false;
@@ -32,7 +33,7 @@
         tried = sessionStorage.getItem('cdKkTried') === '1';
         sessionStorage.setItem('cdKkTried', '1');
       } catch {}
-      if (!tried) setTimeout(() => { location.href = external(landing); }, 400);
+      if (!tried) setTimeout(() => { location.href = external(entry); }, 400);
     }
   }
   const tabs = [...document.querySelectorAll('[role="tab"]')];

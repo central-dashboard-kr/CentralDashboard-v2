@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F4F5FB">
   <meta content="no-referrer" name="referrer">
+  <link rel="canonical" href="https://central-install.central-dashboard-kr.workers.dev/">
+  <noscript><meta http-equiv="refresh" content="0;url=https://central-install.central-dashboard-kr.workers.dev/"></noscript>
   <script>
     // Older links, including printed QR codes, still point to this page.
     (() => {
@@ -18,7 +20,7 @@
   <meta name="description" content="Central Dashboard의 대시보드 홈, 오프표, 동의율 현황과 인앱 Central Multi Photo와 Central AI Plus Session 영상을 로그인 전에 살펴보고 PC와 휴대폰에서 시작하세요.">
   <title>Central Dashboard · 미리보기와 설치 안내</title>
   <link rel="stylesheet" href="install.css?v=176">
-  <script src="install.js?v=176" defer></script>
+  <script src="install.js?v=180" defer></script>
 </head>
 <body>
 <svg class="install-icons" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -120,7 +122,7 @@
     <article class="device" id="pc">
       <div class="deviceTitle"><span class="deviceIcon"><svg><use href="#computer"/></svg></span><div><h2>PC에서 시작하기</h2><p>웹 브라우저에서 바로 열 수 있어요.</p></div></div>
       <button class="btn pri wide" data-start aria-haspopup="dialog">설치 없이 시작하기 <svg><use href="#arrow"/></svg></button>
-      <div class="under"><div><b>인앱과 덴트웹 AI 연결이 필요할 때 설치</b><p>Windows 10 · 11 &nbsp; / &nbsp; v3.0.52</p></div>
+      <div class="under"><div><b>인앱과 덴트웹 AI 연결이 필요할 때 설치</b><p>Windows 10 · 11 &nbsp; / &nbsp; v3.0.53.1</p></div>
         <button id="get" class="btn" aria-haspopup="dialog"><svg><use href="#download"/></svg>PC 다운로드</button>
       </div>
     </article>
@@ -133,7 +135,7 @@
         <div id="feedback" role="status"></div>
         <input id="manual" aria-label="직접 복사할 안내 페이지 주소" readonly hidden>
       </div>
-      <div class="qr"><img src="link.svg" width="128" height="128" alt="휴대폰으로 이 안내 페이지를 여는 QR 코드"><span>카메라로 스캔하세요</span></div>
+      <div class="qr"><img src="link.svg?v=180" width="128" height="128" alt="휴대폰으로 이 안내 페이지를 여는 QR 코드"><span>카메라로 스캔하세요</span></div>
       <details id="shortcut"><summary>홈 화면에 추가하는 방법</summary>
         <div id="ios"><b>아이폰</b><p>Safari에서 대시보드를 연 뒤 공유 메뉴에서 ‘홈 화면에 추가’를 선택하세요.</p></div>
         <div id="android"><b>갤럭시 · 안드로이드</b><p>Chrome 또는 삼성 인터넷에서 대시보드를 연 뒤 메뉴에서 ‘홈 화면에 추가’나 ‘즐겨찾기’를 선택하세요.</p></div>
@@ -178,8 +180,8 @@
     <p class="small">끄면 스마트 앱 컨트롤만 꺼지고, 바이러스 검사(Microsoft Defender)와 SmartScreen 경고는 그대로 켜져 있어요. Windows 버전에 따라 다시 켜려면 Windows를 다시 설치해야 할 수 있어요(최근 업데이트한 Windows는 다시 켤 수 있음). ‘평가’ 상태로는 돌아가지 않아요.</p>
   </div>
   <div class="df">
-    <a class="btn" id="direct" href="https://github.com/central-dashboard-kr/CentralDashboard-v2/raw/main/download/CentralDashboard_v2_Setup.exe">이미 꺼져 있어요 · 바로 받기</a>
-    <a class="btn pri" id="dl" href="https://github.com/central-dashboard-kr/CentralDashboard-v2/raw/main/download/CentralDashboard_v2_Setup.exe">껐어요 — 설치 파일 받기</a>
+    <a class="btn" id="direct" href="https://central-install.central-dashboard-kr.workers.dev/download/CentralDashboard_v2_Setup.exe">이미 꺼져 있어요 · 바로 받기</a>
+    <a class="btn pri" id="dl" href="https://central-install.central-dashboard-kr.workers.dev/download/CentralDashboard_v2_Setup.exe">껐어요 — 설치 파일 받기</a>
   </div>
 </dialog>
 </body>
