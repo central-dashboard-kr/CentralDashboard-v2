@@ -1,105 +1,33 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Central Dashboard 설치 · 접속</title>
-<style>
-  :root{--bg:#f4f5fb;--card:#fff;--line:#e4e6f0;--text:#333c5a;--head:#1d2440;--mute:#7a8099;--pri:#7a5cfa;--pri-700:#5b3fe0;--pri-50:#f2eeff;--bad:#e5484d;--warn-bg:#fff4e5;--warn:#a15c00}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
-  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 28px 24px;box-shadow:0 10px 30px -18px rgba(26,33,64,.25)}
-  h1{margin:0 0 6px;font-size:24px;color:var(--head)}
-  .sub{color:var(--mute);margin:0 0 20px}
-  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--head);border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
-  .btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
-  .btn.pri:hover{background:var(--pri-700)}
-  .meta{margin-top:16px;font-size:13px;color:var(--mute);word-break:break-all}
-  .note{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--pri-50);font-size:14px}
-  dialog{border:none;border-radius:18px;padding:0;max-width:720px;width:calc(100% - 24px);box-shadow:0 30px 60px -20px rgba(20,26,54,.5)}
-  dialog::backdrop{background:rgba(20,26,54,.5)}
-  .dh{display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid var(--line)}
-  .dh b{flex:1;font-size:18px;color:var(--head)}
-  .x{border:none;background:none;font-size:22px;cursor:pointer;color:var(--mute)}
-  .db{padding:18px 22px;max-height:70vh;overflow:auto}
-  .warn{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px}
-  ol{padding-left:22px;margin:0}
-  li{margin:0 0 14px}
-  li img{display:block;max-width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px}
-  .small{font-size:13px;color:var(--mute);background:#f7f8fc;border-radius:10px;padding:10px 14px}
-  .df{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line)}
-  .win10{display:none}
-  /* 스마트폰 접속 (2026-12-14) */
-  .hero{display:flex;align-items:center;gap:14px;margin:0 4px 18px}
-  .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#8d74fb,#5b3fe0);box-shadow:0 10px 20px -12px rgba(91,63,224,.8)}
-  .logo svg{width:24px;height:24px}
-  .hero h1{margin:0;font-size:22px}
-  .hero .sub{margin:0;font-size:14px}
-  .card.split{padding:0;overflow:hidden}
-  .card.split+.card.split{margin-top:18px}
-  .card.pc .ph-top{background:linear-gradient(135deg,#6f8bff 0%,#4d63e6 55%,#3a46c2 100%)}
-  .card.pc .go{background:#4d63e6;box-shadow:0 12px 24px -12px rgba(77,99,230,.85)}
-  .card.pc .go:hover{background:#3a46c2}
-  button.go{border:none;cursor:pointer;font-family:inherit}
-  .card.pc .note{margin-top:16px}
-  .card.pc .ph-body{grid-template-columns:1fr 196px}
-  .feat{white-space:nowrap;list-style:none;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fbfbfe}
-  .feat li{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px;font-size:13.5px;color:var(--head);line-height:1.45}
-  .feat li:last-child{margin:0}
-  .feat i{flex:none;width:20px;height:20px;border-radius:50%;background:#e8ecff;color:#4d63e6;font-style:normal;font-weight:800;font-size:12px;display:grid;place-items:center;margin-top:1px}
-  .ph-top{display:flex;align-items:center;gap:14px;padding:22px 26px;background:linear-gradient(135deg,#8d74fb 0%,#6b51dc 55%,#4f3bc4 100%);color:#fff;position:relative;overflow:hidden}
-  .ph-top::after{content:"";position:absolute;right:-50px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);pointer-events:none}
-  .ph-top::before{content:"";position:absolute;left:38%;bottom:-90px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(255,255,255,0) 70%);pointer-events:none}
-  .ph-ico{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none;border:1px solid rgba(255,255,255,.32)}
-  .ph-ico svg{width:30px;height:30px}
-  .ph-top h2{margin:0;font-size:21px;line-height:1.3}
-  .ph-top p{margin:3px 0 0;opacity:.93;font-size:15px}
-  .ph-body{display:grid;grid-template-columns:1fr 188px;gap:24px;padding:22px 26px 24px;align-items:start}
-  .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 18px;border-radius:14px;background:var(--pri);color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 12px 24px -12px rgba(122,92,250,.85);transition:transform .12s,background .12s}
-  .go:hover{background:var(--pri-700)}.go:active{transform:translateY(1px)}
-  .go svg{width:20px;height:20px}
-  .copy{margin-top:6px;border:none;background:none;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 2px}
-  /* 카카오톡 안에서 열었을 때 (2026-12-14) */
-  .kk{display:none;margin:0 0 18px;padding:20px 18px 18px;border-radius:18px;background:#fff;border:2px solid #fee500;box-shadow:0 12px 28px -18px rgba(26,33,64,.45)}
-  .in-app .kk{display:block}
-  .kk h2{margin:0;font-size:20px;color:var(--head);line-height:1.35}
-  .kk .why{margin:4px 0 14px;font-size:15px;color:var(--text)}
-  .kk-go{display:flex;align-items:center;justify-content:center;width:100%;padding:16px;border-radius:14px;background:#fee500;color:#191600;font-weight:800;font-size:17px;text-decoration:none}
-  .kk-or{margin:18px 0 10px;font-size:14px;color:var(--mute);text-align:center}
-  .kk-s{margin:0 0 14px}
-  .kk-s:last-child{margin:0}
-  .kk-s>b{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--head);margin-bottom:8px}
-  .kk-s>b i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--head);color:#fff;font-style:normal;font-size:14px;display:grid;place-items:center}
-  .kk-s u{text-decoration:none;color:#c62828}
-  .kk-s img{display:block;width:100%;max-width:420px;height:auto;border:1px solid var(--line);border-radius:12px}
-  .kk-ios,.kk-etc,.is-ios .kk-and,.not-kakao .kk-and{display:none}
-  .is-ios .kk-ios,.not-kakao .kk-etc{display:block}.not-kakao .kk-ios{display:none}
-  .steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-  .st{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fbfbfe}
-  .st.on{border-color:#cfc3fd;background:var(--pri-50);box-shadow:0 0 0 3px rgba(122,92,250,.12)}
-  .st>b{display:flex;align-items:center;gap:6px;color:var(--head);font-size:14px;margin-bottom:6px}
-  .st ol{padding-left:18px;font-size:13.5px}
-  .st li{margin:0 0 4px}
-  .kbd{display:inline-block;min-width:22px;text-align:center;padding:0 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:#fff;font-size:12.5px;line-height:1.6}
-  .tag{margin-left:auto;font-size:11px;font-weight:700;color:#fff;background:var(--pri);border-radius:999px;padding:1px 8px;display:none}
-  .st.on .tag{display:inline-block}
-  .ph-note{margin:12px 0 0;font-size:13px;color:var(--mute)}
-  .qr{text-align:center}
-  .qr .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 10px 24px -16px rgba(26,33,64,.35)}
-  .qr svg{display:block;width:100%;height:auto}
-  .qr p{margin:8px 0 0;font-size:12.5px;color:var(--mute);line-height:1.45}
-  .is-mobile .qr{display:none}.is-mobile .ph-body,.is-mobile .card.pc .ph-body{grid-template-columns:1fr}
-  @media (max-width:640px){.wrap{padding:20px 14px 40px}.card{padding:22px 18px 20px}.ph-top{padding:20px 18px}.ph-body,.card.pc .ph-body{grid-template-columns:1fr;padding:18px}.steps{grid-template-columns:1fr}.qr{display:none}.hero h1{font-size:20px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F5FB">
+  <meta content="no-referrer" name="referrer">
+  <meta name="description" content="Central Dashboard의 대시보드 홈, 오프표, 동의율 현황을 로그인 전에 살펴보고 PC와 휴대폰에서 시작하세요.">
+  <title>Central Dashboard · 미리보기와 설치 안내</title>
+  <link rel="stylesheet" href="install.css">
+  <script src="install.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <div class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".75"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".75"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".5"/></svg></div>
-    <div><h1>Central Dashboard</h1><p class="sub">PC는 프로그램을 설치하고, 스마트폰은 바로 접속해 주세요.</p></div>
-  </header>
-
+<svg class="install-icons" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="home-icon" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h1m3 0h1M7 17h2m3 0h1"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 3v17h17M9 15v-4m5 4V6m5 9V9"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="computer" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2.5"/><path d="M7 21h10m-5-4v4"/></symbol>
+  <symbol id="mobile" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></symbol>
+</svg>
+<header class="bar"><div class="wrap">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".75"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".75"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".5"/></svg></div> Central Dashboard</div>
+  <nav aria-label="안내"><a href="#more">보고서와 인앱</a><a class="quick" href="#start">시작하기 <svg><use href="#arrow"/></svg></a></nav>
+</div></header>
+<main class="wrap">
   <section class="kk" id="kk">
     <h2>카카오톡에서 여셨나요?</h2>
     <p class="why">카톡 안에서는 구글 로그인이 안 돼요.<br>아래 노란 단추를 눌러 주세요.</p>
@@ -118,41 +46,111 @@
       <div class="kk-s"><b><i>2</i><u>다른 브라우저로 열기</u> 누르기</b></div>
     </div>
   </section>
-
-  <section class="card split pc" id="pc">
-    <div class="ph-top">
-      <div class="ph-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="2.5" stroke="#fff" stroke-width="2"/><rect x="8" y="13" width="3" height="5" rx="1" fill="#fff"/><rect x="12.5" y="10" width="3" height="8" rx="1" fill="#fff" opacity=".85"/><rect x="17" y="14.5" width="3" height="3.5" rx="1" fill="#fff" opacity=".7"/><rect x="21.5" y="11.5" width="3" height="6.5" rx="1" fill="#fff" opacity=".85"/><path d="M16 22v5M11 27.5h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <div><h2>PC이신가요?</h2><p>설치 파일을 받아 치과 PC에 설치해 주시면 됩니다.</p></div>
-    </div>
-    <div class="ph-body">
-      <div>
-        <button class="go" id="get" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 16.5h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 설치 파일 받기</button>
-        <div class="note">Windows 11은 받기 전에 <b>스마트 앱 컨트롤</b>을 꺼야 설치돼요. [설치 파일 받기]를 누르면 끄는 방법이 먼저 나와요.</div>
+  <section class="showcase" aria-labelledby="intro">
+    <div class="intro">
+      <p class="eyebrow"><span></span> 로그인 전 미리보기</p>
+      <h1 id="intro">근무 일정부터 <br>상담 현황까지</h1>
+      <div class="tabs" role="tablist" aria-label="예시 화면 선택">
+        <button role="tab" aria-controls="screen" id="home" aria-selected="true"><svg><use href="#home-icon"/></svg>대시보드 홈<svg><use href="#right"/></svg></button>
+        <button role="tab" aria-controls="screen" id="off" aria-selected="false" tabindex="-1"><svg><use href="#calendar"/></svg>오프표<svg><use href="#right"/></svg></button>
+        <button role="tab" aria-controls="screen" id="agree" aria-selected="false" tabindex="-1"><svg><use href="#chart"/></svg>동의율 현황<svg><use href="#right"/></svg></button>
       </div>
-      <ul class="feat"><li><i>✓</i>보고서·인앱 한 화면</li><li><i>✓</i>새 버전 자동 업데이트</li><li><i>✓</i>바탕화면 바로가기</li><li><i>✓</i>Windows 10 · 11</li></ul>
     </div>
-  </section>
-
-  <section class="card split phone" id="phone">
-    <div class="ph-top">
-      <div class="ph-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="8" y="2.5" width="16" height="27" rx="3.5" stroke="#fff" stroke-width="2"/><rect x="11.4" y="12" width="2.6" height="8" rx="1" fill="#fff"/><rect x="14.7" y="8.5" width="2.6" height="11.5" rx="1" fill="#fff" opacity=".85"/><rect x="18" y="14.5" width="2.6" height="5.5" rx="1" fill="#fff" opacity=".7"/><rect x="13.5" y="24.6" width="5" height="1.8" rx=".9" fill="#fff"/></svg></div>
-      <div><h2>스마트폰이신가요?</h2><p>여기를 눌러서 접속, 즐겨찾기 해주시면 됩니다.</p></div>
-    </div>
-    <div class="ph-body">
-      <div>
-        <a class="go" id="go" href="https://script.google.com/macros/s/AKfycbzlGu9vdFrXlvnyoV4gqGcLv-6o2icjEcJ_qqmFXfEtiqfLtxGdoBruN-IPfmCZW_is/exec">대시보드 바로 접속 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <button class="copy" id="copy" type="button">접속 주소 복사하기</button>
-        <div class="steps">
-          <div class="st" id="stIos"><b>🍎 아이폰 <span class="tag">이 휴대폰</span></b><ol><li>사파리에서 위 단추로 접속</li><li>아래쪽 공유 <span class="kbd">⬆</span> 누르기</li><li><b>홈 화면에 추가</b> 누르기</li></ol></div>
-          <div class="st" id="stAnd"><b>🤖 갤럭시 · 안드로이드 <span class="tag">이 휴대폰</span></b><ol><li>크롬·삼성 인터넷에서 위 단추로 접속</li><li>메뉴 <span class="kbd">⋮</span> 또는 <span class="kbd">≡</span> 누르기</li><li><b>홈 화면에 추가</b> 또는 <b>☆ 즐겨찾기</b></li></ol></div>
+    <div class="stage" id="screen" role="tabpanel" aria-labelledby="home">
+      <div class="frame">
+        <div class="toolbar"><i aria-hidden="true"></i><span>예시치과</span><span class="divider">/</span><strong id="caption">대시보드 홈</strong>
+          <button id="zoomIn" aria-haspopup="dialog"><svg><use href="#zoom"/></svg>크게 보기</button>
         </div>
-        <p class="ph-note">처음 한 번은 구글 계정으로 로그인해 주세요. PC에서 쓰는 같은 구글 계정으로 들어가면 같은 대시보드가 열려요.</p>
+        <button id="picture" aria-label="예시 화면 확대" aria-haspopup="dialog" tabindex="-1"><picture><source media="(max-width: 680px)" srcset="preview/home-phone.png"><img src="preview/home-pc.png" alt="대시보드 홈 예시 화면 · 가짜 자료"></picture></button>
       </div>
-      <div class="qr"><div class="box"><svg viewBox="-2 -2 49 49" role="img" aria-label="대시보드 접속 QR 코드" shape-rendering="crispEdges"><rect x="-2" y="-2" width="49" height="49" fill="#fff"/><path fill="#1d2440" d="M2 2h7v1h-7zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h2v1h-2zM27 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM23 3h1v1h-1zM26 3h6v1h-6zM34 3h1v1h-1zM36 3h1v1h-1zM42 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h1v1h-1zM13 4h2v1h-2zM16 4h3v1h-3zM22 4h4v1h-4zM29 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM38 4h3v1h-3zM42 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h3v1h-3zM17 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM26 5h2v1h-2zM29 5h1v1h-1zM33 5h1v1h-1zM36 5h1v1h-1zM38 5h3v1h-3zM42 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h3v1h-3zM22 6h1v1h-1zM24 6h2v1h-2zM29 6h2v1h-2zM32 6h3v1h-3zM36 6h1v1h-1zM38 6h3v1h-3zM42 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h7v1h-7zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM34 7h1v1h-1zM36 7h1v1h-1zM42 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h7v1h-7zM11 9h1v1h-1zM13 9h2v1h-2zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h6v1h-6zM28 9h3v1h-3zM2 10h5v1h-5zM8 10h3v1h-3zM12 10h2v1h-2zM15 10h2v1h-2zM18 10h2v1h-2zM21 10h1v1h-1zM24 10h6v1h-6zM31 10h1v1h-1zM35 10h1v1h-1zM37 10h1v1h-1zM39 10h1v1h-1zM41 10h1v1h-1zM2 11h2v1h-2zM5 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM15 11h2v1h-2zM19 11h1v1h-1zM21 11h3v1h-3zM25 11h1v1h-1zM27 11h2v1h-2zM30 11h5v1h-5zM36 11h4v1h-4zM41 11h2v1h-2zM3 12h1v1h-1zM5 12h1v1h-1zM7 12h3v1h-3zM12 12h1v1h-1zM14 12h4v1h-4zM19 12h1v1h-1zM28 12h3v1h-3zM34 12h1v1h-1zM36 12h2v1h-2zM2 13h4v1h-4zM7 13h1v1h-1zM12 13h2v1h-2zM15 13h1v1h-1zM18 13h9v1h-9zM28 13h3v1h-3zM32 13h3v1h-3zM38 13h2v1h-2zM42 13h1v1h-1zM3 14h1v1h-1zM6 14h3v1h-3zM10 14h2v1h-2zM16 14h3v1h-3zM22 14h1v1h-1zM25 14h1v1h-1zM28 14h1v1h-1zM30 14h2v1h-2zM33 14h2v1h-2zM39 14h3v1h-3zM2 15h2v1h-2zM5 15h2v1h-2zM9 15h3v1h-3zM14 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM30 15h2v1h-2zM33 15h3v1h-3zM37 15h2v1h-2zM40 15h1v1h-1zM42 15h1v1h-1zM2 16h1v1h-1zM5 16h4v1h-4zM10 16h2v1h-2zM17 16h4v1h-4zM22 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM34 16h2v1h-2zM37 16h2v1h-2zM40 16h1v1h-1zM3 17h1v1h-1zM5 17h2v1h-2zM10 17h1v1h-1zM14 17h1v1h-1zM16 17h2v1h-2zM20 17h1v1h-1zM23 17h3v1h-3zM32 17h1v1h-1zM35 17h2v1h-2zM38 17h2v1h-2zM41 17h1v1h-1zM2 18h1v1h-1zM5 18h2v1h-2zM8 18h4v1h-4zM14 18h1v1h-1zM16 18h3v1h-3zM22 18h1v1h-1zM24 18h1v1h-1zM26 18h4v1h-4zM31 18h1v1h-1zM33 18h1v1h-1zM2 19h6v1h-6zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM17 19h2v1h-2zM21 19h2v1h-2zM27 19h1v1h-1zM30 19h1v1h-1zM32 19h7v1h-7zM41 19h2v1h-2zM3 20h2v1h-2zM7 20h3v1h-3zM12 20h1v1h-1zM14 20h1v1h-1zM17 20h2v1h-2zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM29 20h2v1h-2zM34 20h1v1h-1zM37 20h1v1h-1zM3 21h3v1h-3zM7 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM23 21h2v1h-2zM26 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM32 21h5v1h-5zM38 21h2v1h-2zM2 22h8v1h-8zM11 22h2v1h-2zM14 22h1v1h-1zM20 22h2v1h-2zM24 22h1v1h-1zM28 22h1v1h-1zM30 22h2v1h-2zM37 22h1v1h-1zM39 22h4v1h-4zM2 23h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM11 23h2v1h-2zM16 23h4v1h-4zM22 23h2v1h-2zM27 23h2v1h-2zM30 23h1v1h-1zM33 23h2v1h-2zM37 23h3v1h-3zM42 23h1v1h-1zM2 24h1v1h-1zM7 24h2v1h-2zM13 24h4v1h-4zM20 24h2v1h-2zM26 24h4v1h-4zM35 24h5v1h-5zM2 25h1v1h-1zM5 25h3v1h-3zM9 25h5v1h-5zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h4v1h-4zM25 25h2v1h-2zM28 25h1v1h-1zM34 25h1v1h-1zM38 25h2v1h-2zM41 25h1v1h-1zM3 26h2v1h-2zM6 26h1v1h-1zM8 26h2v1h-2zM11 26h1v1h-1zM13 26h1v1h-1zM15 26h2v1h-2zM19 26h1v1h-1zM21 26h2v1h-2zM24 26h6v1h-6zM31 26h2v1h-2zM37 26h1v1h-1zM40 26h3v1h-3zM7 27h1v1h-1zM9 27h2v1h-2zM12 27h4v1h-4zM18 27h4v1h-4zM23 27h2v1h-2zM28 27h1v1h-1zM31 27h4v1h-4zM36 27h3v1h-3zM41 27h2v1h-2zM8 28h1v1h-1zM10 28h2v1h-2zM15 28h5v1h-5zM22 28h3v1h-3zM29 28h2v1h-2zM32 28h1v1h-1zM35 28h3v1h-3zM39 28h2v1h-2zM3 29h1v1h-1zM5 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM19 29h2v1h-2zM22 29h4v1h-4zM29 29h2v1h-2zM32 29h4v1h-4zM37 29h1v1h-1zM41 29h2v1h-2zM3 30h2v1h-2zM8 30h3v1h-3zM13 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM24 30h2v1h-2zM27 30h2v1h-2zM33 30h2v1h-2zM37 30h1v1h-1zM39 30h3v1h-3zM2 31h2v1h-2zM9 31h1v1h-1zM11 31h2v1h-2zM14 31h1v1h-1zM17 31h1v1h-1zM19 31h2v1h-2zM24 31h1v1h-1zM29 31h10v1h-10zM41 31h2v1h-2zM2 32h1v1h-1zM5 32h1v1h-1zM8 32h2v1h-2zM11 32h2v1h-2zM15 32h1v1h-1zM17 32h2v1h-2zM22 32h1v1h-1zM27 32h1v1h-1zM29 32h3v1h-3zM34 32h2v1h-2zM37 32h1v1h-1zM39 32h2v1h-2zM2 33h1v1h-1zM6 33h2v1h-2zM9 33h1v1h-1zM12 33h1v1h-1zM14 33h1v1h-1zM16 33h2v1h-2zM20 33h2v1h-2zM23 33h1v1h-1zM25 33h2v1h-2zM28 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1zM34 33h2v1h-2zM37 33h1v1h-1zM39 33h1v1h-1zM41 33h1v1h-1zM2 34h3v1h-3zM6 34h7v1h-7zM14 34h1v1h-1zM16 34h4v1h-4zM22 34h1v1h-1zM24 34h1v1h-1zM26 34h2v1h-2zM31 34h1v1h-1zM34 34h5v1h-5zM41 34h1v1h-1zM10 35h5v1h-5zM18 35h1v1h-1zM21 35h2v1h-2zM25 35h2v1h-2zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM38 35h1v1h-1zM40 35h1v1h-1zM42 35h1v1h-1zM2 36h7v1h-7zM10 36h1v1h-1zM14 36h1v1h-1zM17 36h1v1h-1zM20 36h1v1h-1zM22 36h2v1h-2zM27 36h5v1h-5zM33 36h2v1h-2zM36 36h1v1h-1zM38 36h1v1h-1zM40 36h2v1h-2zM2 37h1v1h-1zM8 37h1v1h-1zM12 37h2v1h-2zM16 37h1v1h-1zM18 37h1v1h-1zM21 37h3v1h-3zM25 37h2v1h-2zM30 37h1v1h-1zM34 37h1v1h-1zM38 37h1v1h-1zM42 37h1v1h-1zM2 38h1v1h-1zM4 38h3v1h-3zM8 38h1v1h-1zM10 38h1v1h-1zM12 38h1v1h-1zM14 38h1v1h-1zM20 38h1v1h-1zM24 38h1v1h-1zM26 38h3v1h-3zM31 38h1v1h-1zM34 38h5v1h-5zM40 38h1v1h-1zM42 38h1v1h-1zM2 39h1v1h-1zM4 39h3v1h-3zM8 39h1v1h-1zM10 39h2v1h-2zM15 39h4v1h-4zM21 39h2v1h-2zM27 39h1v1h-1zM30 39h1v1h-1zM32 39h1v1h-1zM40 39h1v1h-1zM42 39h1v1h-1zM2 40h1v1h-1zM4 40h3v1h-3zM8 40h1v1h-1zM10 40h5v1h-5zM16 40h1v1h-1zM19 40h1v1h-1zM22 40h3v1h-3zM27 40h3v1h-3zM31 40h3v1h-3zM36 40h1v1h-1zM38 40h1v1h-1zM40 40h1v1h-1zM2 41h1v1h-1zM8 41h1v1h-1zM10 41h2v1h-2zM13 41h1v1h-1zM18 41h1v1h-1zM20 41h1v1h-1zM22 41h2v1h-2zM28 41h3v1h-3zM37 41h1v1h-1zM39 41h1v1h-1zM41 41h1v1h-1zM2 42h7v1h-7zM10 42h4v1h-4zM15 42h2v1h-2zM19 42h1v1h-1zM23 42h3v1h-3zM27 42h3v1h-3zM31 42h1v1h-1zM33 42h1v1h-1zM35 42h3v1h-3zM39 42h1v1h-1z"/></svg></div><p>PC로 보고 계시면<br>휴대폰 카메라로 찍어 보세요</p></div>
     </div>
   </section>
-</div>
+  <section id="start" aria-label="기기별 시작 방법">
+    <article class="device" id="pc">
+      <div class="deviceTitle"><span class="deviceIcon"><svg><use href="#computer"/></svg></span><div><h2>PC에서 시작하기</h2><p>웹 브라우저에서 바로 열 수 있어요.</p></div></div>
+      <button class="btn pri wide" data-start aria-haspopup="dialog">설치 없이 시작하기 <svg><use href="#arrow"/></svg></button>
+      <div class="under"><div><b>인앱과 덴트웹 AI 연결이 필요할 때 설치</b><p>Windows 10 · 11 &nbsp; / &nbsp; v3.0.52</p></div>
+        <button id="get" class="btn" aria-haspopup="dialog"><svg><use href="#download"/></svg>설치 파일 받기</button>
+      </div>
+    </article>
+    <article class="device" id="phone">
+      <div class="phoneBody">
+        <div class="deviceTitle"><span class="deviceIcon"><svg><use href="#mobile"/></svg></span><div><h2>휴대폰에서 시작하기</h2><p>PC와 같은 구글 계정으로 로그인하세요.</p></div></div>
+        <button class="btn soft wide" data-start aria-haspopup="dialog">대시보드 바로 열기 <svg><use href="#arrow"/></svg></button>
+        <button id="shareLink" class="btn wide"><svg><use href="#share"/></svg>치과 PC로 링크 보내기</button>
+        <button id="copy" class="textlink">안내 페이지 주소 복사</button>
+        <div id="feedback" role="status"></div>
+        <input id="manual" aria-label="직접 복사할 안내 페이지 주소" readonly hidden>
+      </div>
+      <div class="qr"><img src="link.svg" width="128" height="128" alt="휴대폰으로 이 안내 페이지를 여는 QR 코드"><span>카메라로 스캔하세요</span></div>
+      <details id="shortcut"><summary>홈 화면에 추가하는 방법</summary>
+        <div id="ios"><b>아이폰</b><p>Safari에서 대시보드를 연 뒤 공유 메뉴에서 ‘홈 화면에 추가’를 선택하세요.</p></div>
+        <div id="android"><b>갤럭시 · 안드로이드</b><p>Chrome 또는 삼성 인터넷에서 대시보드를 연 뒤 메뉴에서 ‘홈 화면에 추가’나 ‘즐겨찾기’를 선택하세요.</p></div>
+      </details>
+    </article>
+  </section>
+  <p class="access"><strong>오프표와 직원 휴가 관리</strong>는 승인 없이 바로 쓸 수 있어요. 나머지는 사용 신청 후 승인을 받아 이용하세요.</p>
+  <details id="more">
+    <summary>다른 보고서와 인앱 보기</summary>
+    <h2>보고서와 장부</h2>
+    <ul class="reports"><li><picture><source media="(max-width: 680px)" srcset="preview/report-1-phone.png"><img loading="lazy" src="preview/report-1-pc.png" alt=""></picture><span>기공물 장부</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-2-phone.png"><img loading="lazy" src="preview/report-2-pc.png" alt=""></picture><span>내원경로별 매출</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-3-phone.png"><img loading="lazy" src="preview/report-3-pc.png" alt=""></picture><span>데스크 리뷰 요청 보고</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-4-phone.png"><img loading="lazy" src="preview/report-4-pc.png" alt=""></picture><span>리메이크율 보고</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-5-phone.png"><img loading="lazy" src="preview/report-5-pc.png" alt=""></picture><span>리뷰 요청 기록지</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-6-phone.png"><img loading="lazy" src="preview/report-6-pc.png" alt=""></picture><span>리콜 현황</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-7-phone.png"><img loading="lazy" src="preview/report-7-pc.png" alt=""></picture><span>상담일지 누락환자 기록</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-8-phone.png"><img loading="lazy" src="preview/report-8-pc.png" alt=""></picture><span>상담일지 변경보고</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-9-phone.png"><img loading="lazy" src="preview/report-9-pc.png" alt=""></picture><span>상담일지 원본</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-10-phone.png"><img loading="lazy" src="preview/report-10-pc.png" alt=""></picture><span>영업이익 장부</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-11-phone.png"><img loading="lazy" src="preview/report-11-pc.png" alt=""></picture><span>예상매출</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-12-phone.png"><img loading="lazy" src="preview/report-12-pc.png" alt=""></picture><span>월말 업무</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-13-phone.png"><img loading="lazy" src="preview/report-13-pc.png" alt=""></picture><span>직원 관리</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-14-phone.png"><img loading="lazy" src="preview/report-14-pc.png" alt=""></picture><span>직원 분주도 · 체어 가동률</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-15-phone.png"><img loading="lazy" src="preview/report-15-pc.png" alt=""></picture><span>직원 휴가 관리</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-16-phone.png"><img loading="lazy" src="preview/report-16-pc.png" alt=""></picture><span>플레이스 순위 리뷰</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-17-phone.png"><img loading="lazy" src="preview/report-17-pc.png" alt=""></picture><span>픽스처 장부</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/report-18-phone.png"><img loading="lazy" src="preview/report-18-pc.png" alt=""></picture><span>홈페이지 팝업</span></li></ul>
+    <h2>인앱</h2>
+    <ul class="reports apps"><li><picture><source media="(max-width: 680px)" srcset="preview/app-1-phone.png"><img loading="lazy" src="preview/app-1-pc.png" alt=""></picture><span>Central Clock</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-2-phone.png"><img loading="lazy" src="preview/app-2-pc.png" alt=""></picture><span>Central Approval Monitor</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-3-phone.png"><img loading="lazy" src="preview/app-3-pc.png" alt=""></picture><span>Central Multi Photo</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-4-phone.png"><img loading="lazy" src="preview/app-4-pc.png" alt=""></picture><span>Central Presenter</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-5-phone.png"><img loading="lazy" src="preview/app-5-pc.png" alt=""></picture><span>Central Monitoring</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-6-phone.png"><img loading="lazy" src="preview/app-6-pc.png" alt=""></picture><span>Central Remote</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-7-phone.png"><img loading="lazy" src="preview/app-7-pc.png" alt=""></picture><span>Central Remote 휴대폰 앱</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-8-phone.png"><img loading="lazy" src="preview/app-8-pc.png" alt=""></picture><span>Central Banner</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-9-phone.png"><img loading="lazy" src="preview/app-9-pc.png" alt=""></picture><span>Central Phone To PC</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-10-phone.png"><img loading="lazy" src="preview/app-10-pc.png" alt=""></picture><span>Central Scan Compare</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-11-phone.png"><img loading="lazy" src="preview/app-11-pc.png" alt=""></picture><span>서지컬 PMMA</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-12-phone.png"><img loading="lazy" src="preview/app-12-pc.png" alt=""></picture><span>Central AI Plus Session</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-13-phone.png"><img loading="lazy" src="preview/app-13-pc.png" alt=""></picture><span>RustDesk</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-14-phone.png"><img loading="lazy" src="preview/app-14-pc.png" alt=""></picture><span>DesktopBox</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-15-phone.png"><img loading="lazy" src="preview/app-15-pc.png" alt=""></picture><span>RustDesk Assist</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-16-phone.png"><img loading="lazy" src="preview/app-16-pc.png" alt=""></picture><span>Central Signage</span></li>
+<li><picture><source media="(max-width: 680px)" srcset="preview/app-17-phone.png"><img loading="lazy" src="preview/app-17-pc.png" alt=""></picture><span>PC Status</span></li></ul>
+  </details>
+  <noscript>미리보기 전환과 로그인 전 안내를 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</main>
+<footer class="wrap"><span>Central Dashboard</span></footer>
 
+<dialog id="before" aria-labelledby="beforeTitle">
+  <div class="dh"><b id="beforeTitle">구글 로그인 전에 확인해 주세요</b><button class="x" data-close aria-label="닫기">×</button></div>
+  <div class="db">
+    <h3>구글 드라이브 권한이 필요한 이유</h3>
+    <p>이메일로 사용 권한을 확인하고, 폴더 생성과 파일 조회·수정·공유를 위해 드라이브 전체 접근 권한을 요청해요. <b>보고서와 자료는 본인 구글 드라이브에 저장됩니다.</b></p>
+    <h3>개발자에게 전달되는 정보</h3>
+    <p>사용 신청 정보와 개발 요청 내용이 전달돼요. 요청에 화면 사진과 진단 기록이 첨부될 수 있으니 보내기 전에 확인하세요. 기기·버전 정보, 오류 기록, AI 초기 세팅 보고와 요청 처리에 필요한 추가 진단 기록은 자동으로 전달될 수 있어요.</p>
+    <p class="notice"><b>오프표와 직원 휴가 관리</b>는 승인 없이 바로 쓸 수 있어요. 나머지는 사용 신청과 승인이 필요해요.</p>
+    <p class="warn">구글에서 ‘확인되지 않은 앱’ 경고가 표시될 수 있어요. 앱과 권한을 확인하고, 확신이 없으면 로그인을 중단하세요.</p>
+    
+  </div>
+  <div class="df"><button class="btn" data-close>취소</button><a id="go" href="https://script.google.com/macros/s/AKfycbzlGu9vdFrXlvnyoV4gqGcLv-6o2icjEcJ_qqmFXfEtiqfLtxGdoBruN-IPfmCZW_is/exec" class="btn pri" rel="noopener noreferrer">구글 로그인으로 이동 <svg><use href="#arrow"/></svg></a></div>
+</dialog>
+<dialog id="zoomed" aria-labelledby="zoomTitle">
+  <div class="dh"><b id="zoomTitle">대시보드 홈</b><button class="x" data-close aria-label="닫기">×</button></div>
+  <div class="full"></div>
+</dialog>
 <dialog id="sac" aria-labelledby="sacTitle">
   <div class="dh"><b id="sacTitle">받기 전에 — 스마트 앱 컨트롤 끄기</b><button class="x" data-close aria-label="닫기">×</button></div>
   <div class="db">
@@ -161,9 +159,9 @@
     <ol>
       <li>키보드의 <b>Windows 키</b>를 누르고 <b>스마트 앱 컨트롤</b>을 입력해요. (①)</li>
       <li>결과의 <b>스마트 앱 컨트롤 (시스템 설정)</b>을 눌러요. (②)
-        <img src="sac-step1.png" style="max-width:440px" alt="Windows 키 → 스마트 앱 컨트롤 입력 → 결과 누르기"></li>
+        <img loading="lazy" src="sac-step1.png" style="max-width:440px" alt="Windows 키 → 스마트 앱 컨트롤 입력 → 결과 누르기"></li>
       <li><b>끄기</b>를 고르고, 확인 창이 뜨면 <b>[예]</b>를 눌러요. (③)
-        <img src="sac-step2.png" alt="스마트 앱 컨트롤 설정에서 끄기 고르기"></li>
+        <img loading="lazy" src="sac-step2.png" alt="스마트 앱 컨트롤 설정에서 끄기 고르기"></li>
       <li>아래 <b>[껐어요 — 설치 파일 받기]</b>를 눌러 받은 파일을 실행해요.</li>
     </ol>
     <p class="small">끄면 스마트 앱 컨트롤만 꺼지고, 바이러스 검사(Microsoft Defender)와 SmartScreen 경고는 그대로 켜져 있어요. Windows 버전에 따라 다시 켜려면 Windows를 다시 설치해야 할 수 있어요(최근 업데이트한 Windows는 다시 켤 수 있음). ‘평가’ 상태로는 돌아가지 않아요.</p>
@@ -173,47 +171,5 @@
     <a class="btn pri" id="dl" href="https://github.com/central-dashboard-kr/CentralDashboard-v2/raw/main/download/CentralDashboard_v2_Setup.exe">껐어요 — 설치 파일 받기</a>
   </div>
 </dialog>
-
-<script>
-  const d = document.getElementById('sac');
-  document.getElementById('get').addEventListener('click', () => { try { d.showModal(); } catch (e) { location.href = document.getElementById('dl').href; } });
-  d.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === d) d.close(); });
-  ['dl', 'direct'].forEach(id => document.getElementById(id).addEventListener('click', () => setTimeout(() => d.close(), 300)));
-  // Windows 10이면 안내를 바꿈 (Chrome·Edge의 platformVersion: 13 이상 = Windows 11)
-  try {
-    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) navigator.userAgentData.getHighEntropyValues(['platformVersion']).then(v => {
-      if (navigator.userAgentData.platform === 'Windows' && parseInt(String(v.platformVersion).split('.')[0], 10) < 13) document.getElementById('win10').style.display = 'block';
-    }).catch(() => {});
-  } catch (e) {}
-  // 스마트폰 접속: 휴대폰이면 그 휴대폰 안내 강조, PC면 새 탭, 휴대폰의 앱 안 브라우저(카카오톡 등)면 맨 위에 '다른 브라우저로 열기' 그림 안내
-  (function () {
-    var url = document.getElementById('go').href, ua = navigator.userAgent || '';
-    var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), and = /Android/i.test(ua), mob = ios || and || /Mobi/i.test(ua);
-    if (mob) document.documentElement.classList.add('is-mobile'); else document.getElementById('go').target = '_blank';
-    if (ios) document.getElementById('stIos').classList.add('on'); else if (and) document.getElementById('stAnd').classList.add('on');
-    var inapp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua), kakao = /KAKAOTALK/i.test(ua);
-    if (inapp && mob) {
-      var root = document.documentElement, here = location.href.split('#')[0];
-      root.classList.add('in-app');
-      if (ios) root.classList.add('is-ios');
-      if (!kakao) root.classList.add('not-kakao');
-      var ext = function (u) {
-        if (kakao) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(u);
-        if (and) return 'intent://' + u.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
-        return u;
-      };
-      document.getElementById('kkGo').href = ext(here);
-      document.getElementById('go').href = ext(url);
-      // 카카오톡이면 처음 한 번은 저절로 다른 브라우저로 열어 봄 (안 되면 위 안내가 그대로 보임)
-      if (kakao) { var tried = false; try { tried = sessionStorage.getItem('cdKkTried') === '1'; sessionStorage.setItem('cdKkTried', '1'); } catch (e) {} if (!tried) setTimeout(function () { location.href = ext(here); }, 400); }
-    }
-    var cp = document.getElementById('copy');
-    cp.addEventListener('click', function () {
-      var done = function () { cp.textContent = '주소를 복사했어요 ✓'; setTimeout(function () { cp.textContent = '접속 주소 복사하기'; }, 2500); };
-      var old = function () { var t = document.createElement('textarea'); t.value = url; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { prompt('이 주소를 복사해 주세요', url); } t.remove(); };
-      try { navigator.clipboard.writeText(url).then(done, old); } catch (e) { old(); }
-    });
-  })();
-</script>
 </body>
 </html>
