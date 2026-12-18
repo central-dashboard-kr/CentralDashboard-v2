@@ -107,7 +107,7 @@
     byId('screen').setAttribute('aria-labelledby', tab.id);
     byId('caption').textContent = byId('zoomTitle').textContent = name;
     if (isMovie) {
-      if (!video.hasAttribute('src')) video.src = 'multiphoto.mp4?v=159';
+      if (!video.hasAttribute('src')) video.src = 'multiphoto.mp4?v=159b';
       startMovie();
       return;
     }
