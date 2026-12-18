@@ -37,7 +37,11 @@
   }
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const picture = byId('picture');
-  const movie = byId('movie'), video = byId('mpVideo'), multi = byId('multi');
+  const movie = byId('movie'), video = byId('mpVideo');
+  const movies = new Map([
+    [byId('multi'), {src:'multiphoto.mp4?v=159b', seconds:26.875, info:'movieInfo'}],
+    [byId('plus'), {src:'plus-session.mp4?v=176', seconds:31, info:'plusInfo'}]
+  ]);
   const zoomed = byId('zoomed'), full = zoomed.querySelector('.full');
   const startMovie = () => video.play().catch(() => {
     // 환경에서 자동 재생을 제한하면 재생 단추로 시작할 수 있다.
@@ -99,7 +103,7 @@
       item.setAttribute('aria-selected', String(tab === item));
       item.tabIndex = tab === item ? 0 : -1;
     }
-    const isMovie = tab === multi;
+    const clip = movies.get(tab), isMovie = !!clip;
     const name = isMovie ? tab.querySelector('.sample').textContent.trim() : tab.textContent.trim();
     byId('kind').textContent = isMovie ? '인앱' : '예시치과';
     picture.hidden = isMovie;
@@ -107,7 +111,17 @@
     byId('screen').setAttribute('aria-labelledby', tab.id);
     byId('caption').textContent = byId('zoomTitle').textContent = name;
     if (isMovie) {
-      if (!video.hasAttribute('src')) video.src = 'multiphoto.mp4?v=159b';
+      if (video.getAttribute('src') !== clip.src) {
+        pendingTime = null;
+        byId('movieError').hidden = true;
+        for (const item of movies.values()) byId(item.info).hidden = item !== clip;
+        video.setAttribute('aria-label', name + ' 미리보기');
+        video.setAttribute('aria-describedby', clip.info);
+        seek.max = clip.seconds;
+        video.src = clip.src;
+        video.load();
+        syncTime();
+      }
       startMovie();
       return;
     }
@@ -138,20 +152,21 @@
       if (body) body.scrollTop = 0;
     });
   }
-  function openMovie() {
-    select(multi);
-    multi.focus({preventScroll:true});
+  function openMovie(tab) {
+    if (!movies.has(tab)) return;
+    select(tab);
+    tab.focus({preventScroll:true});
     document.querySelector('.showcase').scrollIntoView({block:'start'});
   }
   document.querySelector('a[href="#multi"]').addEventListener('click', event => {
     event.preventDefault();
-    openMovie();
+    openMovie(byId('multi'));
   });
-  if (location.hash === '#multi') {
-    // 기존 인앱 미리보기 주소로 들어오면 탭과 영상을 함께 보여 준다.
-    window.addEventListener('load', () => requestAnimationFrame(openMovie), {once:true});
+  const openLinkedMovie = () => openMovie(byId(location.hash.slice(1)));
+  if (movies.has(byId(location.hash.slice(1)))) {
+    window.addEventListener('load', () => requestAnimationFrame(openLinkedMovie), {once:true});
   }
-  window.addEventListener('hashchange', () => { if (location.hash === '#multi') openMovie(); });
+  window.addEventListener('hashchange', openLinkedMovie);
   function moveVideo(parent) {
     const playing = !video.paused;
     parent.prepend(player);
