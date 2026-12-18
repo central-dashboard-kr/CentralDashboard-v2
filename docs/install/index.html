@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F4F5FB">
   <meta content="no-referrer" name="referrer">
+  <script>
+    // Older links, including printed QR codes, still point to this page.
+    (() => {
+      const target = new URL('https://central-install.central-dashboard-kr.workers.dev/');
+      const version = new URLSearchParams(location.search).get('v');
+      if (version && /^[a-f0-9]{7,10}$/i.test(version)) target.searchParams.set('v',version);
+      if (['#plus','#multi','#pc','#phone','#off','#agree','#home'].includes(location.hash)) target.hash=location.hash;
+      location.replace(target.href);
+    })();
+  </script>
   <meta name="description" content="Central Dashboard의 대시보드 홈, 오프표, 동의율 현황과 인앱 Central Multi Photo와 Central AI Plus Session 영상을 로그인 전에 살펴보고 PC와 휴대폰에서 시작하세요.">
   <title>Central Dashboard · 미리보기와 설치 안내</title>
   <link rel="stylesheet" href="install.css?v=176">
