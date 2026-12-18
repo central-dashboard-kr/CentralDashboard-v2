@@ -98,7 +98,7 @@
       item.tabIndex = tab === item ? 0 : -1;
     }
     const isMovie = tab === multi;
-    const name = isMovie ? '센트랄 멀티포토' : tab.textContent.trim();
+    const name = isMovie ? tab.querySelector('.sample').textContent.trim() : tab.textContent.trim();
     byId('kind').textContent = isMovie ? '인앱' : '예시치과';
     picture.hidden = isMovie;
     movie.hidden = !isMovie;
@@ -146,7 +146,7 @@
     openMovie();
   });
   if (location.hash === '#multi') {
-    // 기존 멀티포토 주소로 들어오면 탭과 영상을 함께 보여 준다.
+    // 기존 인앱 미리보기 주소로 들어오면 탭과 영상을 함께 보여 준다.
     window.addEventListener('load', () => requestAnimationFrame(openMovie), {once:true});
   }
   window.addEventListener('hashchange', () => { if (location.hash === '#multi') openMovie(); });
