@@ -37,14 +37,79 @@
   }
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const picture = byId('picture');
+  const movie = byId('movie'), video = byId('mpVideo'), multi = byId('multi');
+  const zoomed = byId('zoomed'), full = zoomed.querySelector('.full');
+  const startMovie = () => video.play().catch(() => {
+    // 환경에서 자동 재생을 제한하면 재생 단추로 시작할 수 있다.
+    if (video.error) byId('movieError').hidden = false;
+  });
+  video.addEventListener('error', () => { byId('movieError').hidden = false; });
+  byId('retry').addEventListener('click', () => {
+    byId('movieError').hidden = true;
+    video.load();
+    startMovie();
+  });
+  const player = byId('player'), play = byId('play'), surface = byId('surface'), seek = byId('seek');
+  function syncButton() {
+    const label = video.ended ? '다시 재생' : video.paused ? '재생' : '일시 정지';
+    player.classList.toggle('playing', !video.paused);
+    play.setAttribute('aria-label', label);
+    surface.setAttribute('aria-label', '영상 ' + label);
+  }
+  let pendingTime = null;
+  function jump(time) {
+    if (!video.readyState) return;
+    if (video.seeking) pendingTime = time;
+    else video.currentTime = time;
+  }
+  video.addEventListener('seeked', () => {
+    if (pendingTime === null) return;
+    const target = pendingTime;
+    pendingTime = null;
+    jump(target);
+  });
+  function syncTime() {
+    const current = pendingTime ?? video.currentTime;
+    const t = Math.floor(current);
+    seek.value = current;
+    seek.setAttribute('aria-valuetext', t + '초 / 25초');
+    byId('clock').textContent = '0:' + String(t).padStart(2,'0') + ' / 0:25';
+  }
+  function togglePlayback() {
+    if (video.paused) startMovie();
+    else video.pause();
+  }
+  for (const event of ['play','pause','ended']) video.addEventListener(event, syncButton);
+  video.addEventListener('timeupdate', syncTime);
+  video.addEventListener('loadedmetadata', () => { seek.max = video.duration; });
+  play.addEventListener('click', togglePlayback);
+  surface.addEventListener('click', togglePlayback);
+  seek.addEventListener('input', () => {
+    jump(seek.valueAsNumber);
+  });
+  seek.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    jump(Math.max(0,Math.min(Number(seek.max),(pendingTime ?? video.currentTime) + (e.key === 'ArrowRight' ? 1 : -1))));
+  });
   function select(tab) {
     for (const item of tabs) {
       item.setAttribute('aria-selected', String(tab === item));
       item.tabIndex = tab === item ? 0 : -1;
     }
-    const name = tab.textContent.trim();
+    const isMovie = tab === multi;
+    const name = isMovie ? '센트랄 멀티포토' : tab.textContent.trim();
+    byId('kind').textContent = isMovie ? '인앱' : '예시치과';
+    picture.hidden = isMovie;
+    movie.hidden = !isMovie;
     byId('screen').setAttribute('aria-labelledby', tab.id);
     byId('caption').textContent = byId('zoomTitle').textContent = name;
+    if (isMovie) {
+      if (!video.hasAttribute('src')) video.src = 'multiphoto.mp4';
+      startMovie();
+      return;
+    }
+    video.pause();
     const base = 'preview/' + tab.id;
     const img = picture.querySelector('img');
     picture.querySelector('source').srcset = base + '-phone.png';
@@ -71,10 +136,36 @@
       if (body) body.scrollTop = 0;
     });
   }
+  function openMovie() {
+    select(multi);
+    multi.focus({preventScroll:true});
+    document.querySelector('.showcase').scrollIntoView({block:'start'});
+  }
+  document.querySelector('a[href="#multi"]').addEventListener('click', event => {
+    event.preventDefault();
+    openMovie();
+  });
+  if (location.hash === '#multi') {
+    // 기존 멀티포토 주소로 들어오면 탭과 영상을 함께 보여 준다.
+    window.addEventListener('load', () => requestAnimationFrame(openMovie), {once:true});
+  }
+  window.addEventListener('hashchange', () => { if (location.hash === '#multi') openMovie(); });
+  function moveVideo(parent) {
+    const playing = !video.paused;
+    parent.prepend(player);
+    if (playing) startMovie();
+  }
+  zoomed.addEventListener('close', () => {
+    if (full.contains(player)) moveVideo(movie);
+  });
   function zoom() {
-    const modal = byId('zoomed');
-    modal.querySelector('.full').replaceChildren(picture.querySelector('picture').cloneNode(true));
-    modal.showModal();
+    if (!movie.hidden) {
+      full.replaceChildren();
+      moveVideo(full);
+    } else {
+      full.replaceChildren(picture.querySelector('picture').cloneNode(true));
+    }
+    zoomed.showModal();
   }
   byId('zoomIn').addEventListener('click', zoom);
   picture.addEventListener('click', zoom);
@@ -130,17 +221,4 @@
     }
     await copy();
   });
-    const compare = document.getElementById('compare');
-    byId('after').querySelector('.blank').addEventListener('click', () => {
-      compare.click();
-      compare.focus({preventScroll:true});
-    });
-    compare.addEventListener('click', () => {
-      const show = compare.getAttribute('aria-expanded') !== 'true';
-      compare.setAttribute('aria-expanded', String(show));
-      document.querySelector('#after svg').style.display = show ? 'block' : 'none';
-      document.querySelector('#after .blank').hidden = show;
-      compare.textContent = show ? '처음으로 되돌리기' : '＋ 치료 후 사진 추가';
-    });
-  
 })();
