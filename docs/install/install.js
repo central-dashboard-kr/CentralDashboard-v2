@@ -130,9 +130,17 @@
     }
     await copy();
   });
-  const more = byId('more');
-  function openMore() { if (location.hash === '#more') more.open = true; }
-  document.querySelector('a[href="#more"]').addEventListener('click', () => { more.open = true; });
-  window.addEventListener('hashchange', openMore);
-  openMore();
+    const compare = document.getElementById('compare');
+    byId('after').querySelector('.blank').addEventListener('click', () => {
+      compare.click();
+      compare.focus({preventScroll:true});
+    });
+    compare.addEventListener('click', () => {
+      const show = compare.getAttribute('aria-expanded') !== 'true';
+      compare.setAttribute('aria-expanded', String(show));
+      document.querySelector('#after svg').style.display = show ? 'block' : 'none';
+      document.querySelector('#after .blank').hidden = show;
+      compare.textContent = show ? '처음으로 되돌리기' : '＋ 치료 후 사진 추가';
+    });
+  
 })();

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F4F5FB">
   <meta content="no-referrer" name="referrer">
-  <meta name="description" content="Central Dashboard의 대시보드 홈, 오프표, 동의율 현황을 로그인 전에 살펴보고 PC와 휴대폰에서 시작하세요.">
+  <meta name="description" content="Central Dashboard의 대시보드 홈, 오프표, 동의율 현황과 센트랄 멀티포토를 로그인 전에 살펴보고 PC와 휴대폰에서 시작하세요.">
   <title>Central Dashboard · 미리보기와 설치 안내</title>
   <link rel="stylesheet" href="install.css">
   <script src="install.js" defer></script>
@@ -25,7 +25,7 @@
 </svg>
 <header class="bar"><div class="wrap">
   <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".75"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".75"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".5"/></svg></div> Central Dashboard</div>
-  <nav aria-label="안내"><a href="#more">보고서와 인앱</a><a class="quick" href="#start">시작하기 <svg><use href="#arrow"/></svg></a></nav>
+  <nav aria-label="안내"><a href="#multi">멀티포토 체험</a><a class="quick" href="#start">시작하기 <svg><use href="#arrow"/></svg></a></nav>
 </div></header>
 <main class="wrap">
   <section class="kk" id="kk">
@@ -49,12 +49,14 @@
   <section class="showcase" aria-labelledby="intro">
     <div class="intro">
       <p class="eyebrow"><span></span> 로그인 전 미리보기</p>
-      <h1 id="intro">근무 일정부터 <br>상담 현황까지</h1>
+      <h1 id="intro">치과 운영 분석은 <br><em>AI</em>에게 맡기세요</h1>
+      <p class="pitch">컴퓨터를 잘 몰라도 괜찮아요. 덴트웹을 연결하면 <strong>AI가 상담 내역을 자동으로 분석</strong>해 동의율과 매출 흐름을 보여드려요.</p>
       <div class="tabs" role="tablist" aria-label="예시 화면 선택">
         <button role="tab" aria-controls="screen" id="home" aria-selected="true"><svg><use href="#home-icon"/></svg>대시보드 홈<svg><use href="#right"/></svg></button>
         <button role="tab" aria-controls="screen" id="off" aria-selected="false" tabindex="-1"><svg><use href="#calendar"/></svg>오프표<svg><use href="#right"/></svg></button>
         <button role="tab" aria-controls="screen" id="agree" aria-selected="false" tabindex="-1"><svg><use href="#chart"/></svg>동의율 현황<svg><use href="#right"/></svg></button>
       </div>
+      <p class="counts"><strong>20개 이상</strong>의 보고서와 <br><strong>15개 이상</strong>의 인앱이 있습니다.</p>
     </div>
     <div class="stage" id="screen" role="tabpanel" aria-labelledby="home">
       <div class="frame">
@@ -70,7 +72,7 @@
       <div class="deviceTitle"><span class="deviceIcon"><svg><use href="#computer"/></svg></span><div><h2>PC에서 시작하기</h2><p>웹 브라우저에서 바로 열 수 있어요.</p></div></div>
       <button class="btn pri wide" data-start aria-haspopup="dialog">설치 없이 시작하기 <svg><use href="#arrow"/></svg></button>
       <div class="under"><div><b>인앱과 덴트웹 AI 연결이 필요할 때 설치</b><p>Windows 10 · 11 &nbsp; / &nbsp; v3.0.52</p></div>
-        <button id="get" class="btn" aria-haspopup="dialog"><svg><use href="#download"/></svg>설치 파일 받기</button>
+        <button id="get" class="btn" aria-haspopup="dialog"><svg><use href="#download"/></svg>PC 다운로드</button>
       </div>
     </article>
     <article class="device" id="phone">
@@ -90,46 +92,38 @@
     </article>
   </section>
   <p class="access"><strong>오프표와 직원 휴가 관리</strong>는 승인 없이 바로 쓸 수 있어요. 나머지는 사용 신청 후 승인을 받아 이용하세요.</p>
-  <details id="more">
-    <summary>다른 보고서와 인앱 보기</summary>
-    <h2>보고서와 장부</h2>
-    <ul class="reports"><li><picture><source media="(max-width: 680px)" srcset="preview/report-1-phone.png"><img loading="lazy" src="preview/report-1-pc.png" alt=""></picture><span>기공물 장부</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-2-phone.png"><img loading="lazy" src="preview/report-2-pc.png" alt=""></picture><span>내원경로별 매출</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-3-phone.png"><img loading="lazy" src="preview/report-3-pc.png" alt=""></picture><span>데스크 리뷰 요청 보고</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-4-phone.png"><img loading="lazy" src="preview/report-4-pc.png" alt=""></picture><span>리메이크율 보고</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-5-phone.png"><img loading="lazy" src="preview/report-5-pc.png" alt=""></picture><span>리뷰 요청 기록지</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-6-phone.png"><img loading="lazy" src="preview/report-6-pc.png" alt=""></picture><span>리콜 현황</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-7-phone.png"><img loading="lazy" src="preview/report-7-pc.png" alt=""></picture><span>상담일지 누락환자 기록</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-8-phone.png"><img loading="lazy" src="preview/report-8-pc.png" alt=""></picture><span>상담일지 변경보고</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-9-phone.png"><img loading="lazy" src="preview/report-9-pc.png" alt=""></picture><span>상담일지 원본</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-10-phone.png"><img loading="lazy" src="preview/report-10-pc.png" alt=""></picture><span>영업이익 장부</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-11-phone.png"><img loading="lazy" src="preview/report-11-pc.png" alt=""></picture><span>예상매출</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-12-phone.png"><img loading="lazy" src="preview/report-12-pc.png" alt=""></picture><span>월말 업무</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-13-phone.png"><img loading="lazy" src="preview/report-13-pc.png" alt=""></picture><span>직원 관리</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-14-phone.png"><img loading="lazy" src="preview/report-14-pc.png" alt=""></picture><span>직원 분주도 · 체어 가동률</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-15-phone.png"><img loading="lazy" src="preview/report-15-pc.png" alt=""></picture><span>직원 휴가 관리</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-16-phone.png"><img loading="lazy" src="preview/report-16-pc.png" alt=""></picture><span>플레이스 순위 리뷰</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-17-phone.png"><img loading="lazy" src="preview/report-17-pc.png" alt=""></picture><span>픽스처 장부</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/report-18-phone.png"><img loading="lazy" src="preview/report-18-pc.png" alt=""></picture><span>홈페이지 팝업</span></li></ul>
-    <h2>인앱</h2>
-    <ul class="reports apps"><li><picture><source media="(max-width: 680px)" srcset="preview/app-1-phone.png"><img loading="lazy" src="preview/app-1-pc.png" alt=""></picture><span>Central Clock</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-2-phone.png"><img loading="lazy" src="preview/app-2-pc.png" alt=""></picture><span>Central Approval Monitor</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-3-phone.png"><img loading="lazy" src="preview/app-3-pc.png" alt=""></picture><span>Central Multi Photo</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-4-phone.png"><img loading="lazy" src="preview/app-4-pc.png" alt=""></picture><span>Central Presenter</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-5-phone.png"><img loading="lazy" src="preview/app-5-pc.png" alt=""></picture><span>Central Monitoring</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-6-phone.png"><img loading="lazy" src="preview/app-6-pc.png" alt=""></picture><span>Central Remote</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-7-phone.png"><img loading="lazy" src="preview/app-7-pc.png" alt=""></picture><span>Central Remote 휴대폰 앱</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-8-phone.png"><img loading="lazy" src="preview/app-8-pc.png" alt=""></picture><span>Central Banner</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-9-phone.png"><img loading="lazy" src="preview/app-9-pc.png" alt=""></picture><span>Central Phone To PC</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-10-phone.png"><img loading="lazy" src="preview/app-10-pc.png" alt=""></picture><span>Central Scan Compare</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-11-phone.png"><img loading="lazy" src="preview/app-11-pc.png" alt=""></picture><span>서지컬 PMMA</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-12-phone.png"><img loading="lazy" src="preview/app-12-pc.png" alt=""></picture><span>Central AI Plus Session</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-13-phone.png"><img loading="lazy" src="preview/app-13-pc.png" alt=""></picture><span>RustDesk</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-14-phone.png"><img loading="lazy" src="preview/app-14-pc.png" alt=""></picture><span>DesktopBox</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-15-phone.png"><img loading="lazy" src="preview/app-15-pc.png" alt=""></picture><span>RustDesk Assist</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-16-phone.png"><img loading="lazy" src="preview/app-16-pc.png" alt=""></picture><span>Central Signage</span></li>
-<li><picture><source media="(max-width: 680px)" srcset="preview/app-17-phone.png"><img loading="lazy" src="preview/app-17-pc.png" alt=""></picture><span>PC Status</span></li></ul>
-  </details>
+  <section id="multi" aria-labelledby="mtitle">
+    <div class="minfo">
+      <p class="eyebrow"><span></span> 대표 인앱 체험</p>
+      <h2 id="mtitle">센트랄 멀티포토</h2>
+      <p>치료 전후 사진을 한 화면에 나란히 놓고 환자에게 달라진 부분을 설명하세요.</p>
+      <p class="hint">아래 버튼으로 치료 후 예시를 추가해 보세요.</p>
+      <button id="compare" class="btn soft" aria-controls="after" aria-expanded="false">＋ 치료 후 사진 추가</button>
+    </div>
+    <div class="demo">
+      <div class="mbar"><span>Central Multi Photo</span><small>치아 모식도 예시</small></div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <linearGradient id="enamel" x2="0" y2="1"><stop stop-color="#afa79a"/><stop offset=".34" stop-color="#ece4d3"/><stop offset=".8" stop-color="#fffef4"/><stop offset="1" stop-color="#ccdadf"/></linearGradient>
+          <linearGradient id="gum" x2="0" y2="1"><stop stop-color="#8c424a"/><stop offset=".7" stop-color="#e29790"/><stop offset="1" stop-color="#b66669"/></linearGradient>
+          <g id="teeth">
+            <rect width="280" height="210" fill="#46232c"/>
+            <path d="M0 0H280V106L0 95Z" fill="url(#gum)"/>
+            <g fill="url(#enamel)" stroke="#8c6f64" stroke-width="2">
+              <path d="M-10 90Q18 32 46 84Q53 126 44 161Q33 169 -10 157Z"/>
+              <path d="M143 165Q139 115 148 72C158 29 219 30 228 77Q236 111 229 162Q226 175 157 174Q145 174 143 165Z"/>
+              <path d="M235 83Q266 39 291 92L290 155Q261 168 239 160Q230 139 235 83Z"/>
+            </g>
+            <path d="M173 64Q155 74 159 119M250 85L246 113" fill="none" stroke="#fff" stroke-opacity=".47" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </defs>
+      </svg>
+      <div class="pair">
+        <div><svg viewBox="0 0 280 210" role="img" aria-label="앞니 끝이 깨진 모습"><use href="#teeth"/><path fill="url(#enamel)" stroke="#8c6f64" stroke-width="2" d="M52 158Q44 103 54 72C65 32 121 30 133 72Q141 95 137 162L124 140L112 148L100 142L89 171Q55 174 52 158Z"/><path stroke="#fff" opacity=".5" stroke-width="7" stroke-linecap="round" fill="none" d="M79 64Q63 75 67 117"/></svg>치료 전</div>
+        <div id="after"><button type="button" class="blank" aria-label="치료 후 예시 추가">＋</button><svg style="display:none" viewBox="0 0 280 210" role="img" aria-label="앞니 끝이 복원된 모습"><use href="#teeth"/><path fill="url(#enamel)" stroke="#8c6f64" stroke-width="2" d="M52 158Q44 103 54 72C65 32 121 30 133 72Q141 95 137 162Q135 175 89 174Q55 174 52 158Z"/><path stroke="#fff" opacity=".5" stroke-width="7" stroke-linecap="round" fill="none" d="M79 64Q63 75 67 117"/></svg>치료 후</div>
+      </div>
+    </div>
+  </section>
   <noscript>미리보기 전환과 로그인 전 안내를 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
 </main>
 <footer class="wrap"><span>Central Dashboard</span></footer>
